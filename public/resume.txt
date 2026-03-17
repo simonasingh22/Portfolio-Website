@@ -1,0 +1,7 @@
+Resume placeholder.
+
+Replace this file with your real resume PDF and update `src/data/profile.js`:
+
+- Set `contact.resumeUrl` to `/resume.pdf`
+- Put `resume.pdf` into the `public/` folder
+

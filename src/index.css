@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palette requirement: dark green + beige */
+  --bg: 8 31 24; /* deep green */
+  --card: 12 45 34; /* slightly lighter green for glass cards */
+  --text: 238 226 201; /* beige */
+  --muted: 210 200 175; /* muted beige */
+  --border: 55 92 76; /* green border */
+
+  /* subtle modern accents (still within green/beige vibe) */
+  --accent: 120 200 150; /* minty green */
+  --accent2: 180 160 120; /* warm beige accent */
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+}
+
+/* Smooth scrolling between sections */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection */
+::selection {
+  background: rgb(var(--accent) / 0.35);
+  color: rgb(var(--text));
+}
+
+/* Reduce motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
