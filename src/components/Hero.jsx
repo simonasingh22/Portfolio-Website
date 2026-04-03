@@ -1,6 +1,7 @@
 import { motion as Motion } from 'framer-motion'
 import { SiExpress, SiMongodb, SiNodedotjs, SiReact } from 'react-icons/si'
-import heroImg from '../assets/hero.png'
+// use remote assets saved from reference site
+const heroBg = '/src/assets/remote/remote_img_1.png'
 import { profile } from '../data/profile'
 import { fadeUp, stagger } from '../lib/motion'
 import { useTypewriter } from '../lib/useTypewriter'
@@ -15,9 +16,9 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[82vh] flex items-center justify-center text-center"
+      className="relative min-h-[82vh] flex items-center justify-center text-center hero-section"
       style={{
-        backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url(${heroImg})`,
+        backgroundImage: `linear-gradient(rgba(4,8,6,0.58), rgba(4,8,6,0.48)), url(${heroBg})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
@@ -26,23 +27,23 @@ export function Hero() {
 
       <div className="mx-auto container-wide py-24">
         <Motion.div variants={stagger(0.12, 0.05)} initial="hidden" animate="show">
-          <Motion.h1 variants={fadeUp} className="serif-title text-6xl md:text-7xl text-text">
+          <Motion.h1 variants={fadeUp} className="serif-title text-6xl md:text-7xl text-white">
             {profile.name}
           </Motion.h1>
 
-          <Motion.p variants={fadeUp} className="mt-4 max-w-2xl mx-auto text-xl text-muted">
+          <Motion.p variants={fadeUp} className="mt-4 max-w-2xl mx-auto text-xl text-white/85">
             {profile.tagline}
           </Motion.p>
 
           <Motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6">
-            <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
-              <img src="/src/assets/remote/remote_img_2.png" alt="thumb-1" className="w-full h-full object-cover" />
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
+              <img src="/src/assets/remote/remote_img_5.png" alt="thumb-1" className="w-full h-full object-cover" />
             </div>
-            <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
-              <img src="/src/assets/remote/remote_img_3.png" alt="thumb-2" className="w-full h-full object-cover" />
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
+              <img src="/src/assets/remote/remote_img_6.png" alt="thumb-2" className="w-full h-full object-cover" />
             </div>
-            <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
-              <img src="/src/assets/remote/remote_img_4.png" alt="thumb-3" className="w-full h-full object-cover" />
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
+              <img src="/src/assets/remote/remote_img_7.png" alt="thumb-3" className="w-full h-full object-cover" />
             </div>
           </Motion.div>
         </Motion.div>
