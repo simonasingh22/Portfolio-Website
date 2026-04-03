@@ -88,6 +88,41 @@ html {
   .hero-section p { font-size: 1rem; }
 }
 
+/* Hero thumbnails and tech-icon responsive sizing */
+.hero-thumb {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 4px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+.tech-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: white;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+
+@media (min-width: 768px) {
+  .hero-thumb { width: 7rem; height: 7rem; }
+  .tech-icon { width: 3.25rem; height: 3.25rem; font-size: 1.125rem; }
+}
+
+@media (max-width: 420px) {
+  .hero-thumb { width: 4.6rem; height: 4.6rem; border-width: 3px; }
+  .hero-section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+  .tech-icon { width: 2.4rem; height: 2.4rem; font-size: 0.95rem; }
+  .container-wide { padding-left: 12px; padding-right: 12px; }
+}
+
 .glass-card {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
   border: 1px solid rgba(var(--border),0.18);
