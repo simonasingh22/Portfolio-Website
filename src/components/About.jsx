@@ -8,15 +8,15 @@ export function About() {
 
   return (
     <section id="about" className="py-20">
-      <div className="mx-auto w-[min(1100px,calc(100%-24px))]">
+      <div className="container-wide">
         <Motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-20% 0px' }}
-          className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-center"
+          className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-center glass-card p-6"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/20 p-6 shadow-soft backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-3xl glass-card p-6 shadow-soft">
             <Motion.img
               style={{ y }}
               src={animeGirl}
@@ -28,7 +28,7 @@ export function About() {
           </div>
 
           <div>
-            <h2 className="text-3xl font-semibold text-text">About</h2>
+            <h2 className="section-title">About</h2>
             <Motion.p
               className="mt-3 max-w-2xl text-pretty text-muted"
               initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
@@ -66,7 +66,7 @@ export function About() {
 
 function InfoCard({ title, items }) {
   return (
-    <div className="rounded-3xl border border-border/70 bg-bg/15 p-5 shadow-soft backdrop-blur-xl">
+    <div className="rounded-3xl glass-card p-5 shadow-soft">
       <div className="text-sm font-semibold text-text">{title}</div>
       <ul className="mt-3 list-disc pl-5 text-sm text-muted">
         {items.map((i) => (

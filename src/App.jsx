@@ -16,16 +16,18 @@ export default function App() {
       <CustomCursor />
       <Nav />
 
-      <main className="pb-16">
+      <main className="ml-0 md:ml-40 pb-16">
         <Hero />
-        <About />
-        <Timeline />
-        <Skills />
-        <Projects />
-        <GitHubSection />
-        <LeetCodeSection />
-        <Certifications />
-        <Contact />
+        <div className="mx-auto w-[min(1100px,calc(100%-48px))]">
+          <About />
+          <Timeline />
+          <Skills />
+          <Projects />
+          <GitHubSection />
+          <LeetCodeSection />
+          <Certifications />
+          <Contact />
+        </div>
       </main>
 
       <footer className="border-t border-border/70 bg-card/10">

@@ -29,14 +29,14 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-20">
-      <div className="mx-auto w-[min(1100px,calc(100%-24px))]">
+      <div className="container-wide">
         <Motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-20% 0px' }}
         >
-          <h2 className="text-3xl font-semibold text-text">Contact</h2>
+          <h2 className="section-title">Contact</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Let’s build something great. This form includes focus animations and a
             loading/success micro-interaction.
@@ -44,7 +44,7 @@ export function Contact() {
         </Motion.div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-[1fr_0.9fr]">
-          <div className="rounded-3xl border border-border/70 bg-card/20 p-6 shadow-soft backdrop-blur-xl">
+          <div className="rounded-3xl glass-card p-6 shadow-soft">
             <form onSubmit={onSubmit} className="space-y-4">
               <FloatingField
                 label="Name"
@@ -97,7 +97,7 @@ export function Contact() {
             </form>
           </div>
 
-          <div className="rounded-3xl border border-border/70 bg-bg/15 p-6 shadow-soft backdrop-blur-xl">
+          <div className="rounded-3xl glass-card p-6 shadow-soft">
             <div className="text-lg font-semibold text-text">Reach me</div>
             <div className="mt-4 grid gap-3">
               {links.map(({ label, href, Icon }) => (

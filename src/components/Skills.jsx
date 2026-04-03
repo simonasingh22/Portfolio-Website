@@ -8,7 +8,7 @@ const Skills3D = lazy(() => import('./Skills3D'))
 export function Skills() {
   return (
     <section id="skills" className="relative py-20">
-      <div className="mx-auto w-[min(1100px,calc(100%-24px))]">
+      <div className="container-wide">
         <Motion.div
           variants={fadeUp}
           initial="hidden"
@@ -17,7 +17,7 @@ export function Skills() {
           className="flex items-end justify-between gap-6"
         >
           <div>
-            <h2 className="text-3xl font-semibold text-text">Skills</h2>
+            <h2 className="section-title">Skills</h2>
           </div>
           <br></br>
           <div className="hidden md:block">
@@ -27,7 +27,7 @@ export function Skills() {
           </div>
         </Motion.div>
         <div className="mt-8 grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
-          <div className="overflow-hidden rounded-3xl border border-border/70 bg-card/20 shadow-soft backdrop-blur-xl">
+          <div className="overflow-hidden rounded-3xl glass-card shadow-soft">
             <div className="h-[420px] w-full">
               <Suspense fallback={<SkillsFallback />}>
                 <Skills3D />
@@ -35,7 +35,7 @@ export function Skills() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-border/70 bg-bg/15 p-6 shadow-soft backdrop-blur-xl">
+          <div className="rounded-3xl glass-card p-6 shadow-soft">
             <h3 className="text-lg font-semibold text-text">Toolbox</h3>
             <div className="mt-4 flex flex-wrap gap-2">
               {profile.skills.other.map((s) => (

@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Simona Singh',
   role: 'Full Stack Web Developer | Software Engineer',
-  tagline: 'MERN stack developer building fast, interactive web experiences.',
+  tagline: 'I build scalable, high-performance web apps and delightful user experiences.',
   location: 'India',
   contact: {
     email: 'singhmona3552@gmail.com',
@@ -13,10 +13,10 @@ export const profile = {
   },
   hero: {
     typing: [
-      'Full Stack Web Developer',
-      'MERN Stack Developer',
-      'React + Node.js Builder',
-      'Software Engineer',
+      'Full Stack Developer',
+      'MERN Stack',
+      'React • Node.js • MongoDB',
+      'Problem Solver',
     ],
   },
   skills: {
@@ -45,36 +45,43 @@ export const profile = {
   },
   projects: [
     {
-      title: 'Smart Task Scheduler',
-      period: 'Jan 2025',
-      image: 'src/assets/Screenshot 2026-03-17 235748.png',
+      title: 'MuseBook',
+      period: 'Apr 2024',
+      image: '/src/assets/remote/featured-musebook.svg',
       description:
-        'An intelligent task management system implementing priority scheduling, dependency resolution, and rollback functionality to efficiently organize and execute tasks.',
-      tech: ['React', 'Node.js', 'Express', 'MongoDB'],
-      github: 'https://github.com/simonasingh22/Smart_task_schedular.git',
-      linkedinPost: 'https://www.linkedin.com/posts/simona-singh_fullstackdevelopment-webdevelopment-typescript-activity-7408477147775852544-Y5fn?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEfZvhEBgNHv37V_8osul3LheC6WHhvPMuA',
-      // demo: 'https://your-demo-link.com',
+        'MuseBook — a production-grade full-stack museum ticketing platform enabling users to browse collections, book tickets, and make payments.',
+      tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Tailwind'],
+      github: 'https://github.com/simonasingh22/MuseBook.git',
+      demo: '',
+      linkedinPost: '',
       highlights: [
-        'CRUD tasks with filtering and search',
-        'Auth + protected routes',
-        'Responsive UI with smooth motion',
+        'Ticket booking flow with payment integration',
+        'Role-based authentication and admin panel',
       ],
     },
     {
-      title: 'MuseBook',
-      period: 'Mar 2024',
-      image: '/src/assets/Screenshot 2025-04-18 201940.png',
+      title: 'MarketMinds',
+      period: 'Jul 2024',
+      image: '/src/assets/remote/featured-marketminds.svg',
       description:
-        'A full-stack web application designed for seamless museum exploration and ticket booking, featuring secure authentication, dynamic listings, and an interactive user experience.',
-      tech: ['HTML', 'CSS', 'JavaScript', 'API', 'Tailwind', 'PHP', 'MySQL'],
-      github: 'https://github.com/simonasingh22/MuseBook.git',
-      linkedinPost: 'https://www.linkedin.com/posts/simona-singh_webdevelopment-php-fullstack-activity-7319248899079061504-2_Ts?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEfZvhEBgNHv37V_8osul3LheC6WHhvPMuA',
-      // demo: 'https://your-demo-link.com',
-      highlights: [
-        'Fast search with debounced inputs',
-        'Modern cards + modal previews',
-        'Accessible keyboard navigation',
-      ],
+        'MarketMinds — a digital marketing intelligence platform built with TypeScript and modern web tooling to provide data-driven insights.',
+      tech: ['TypeScript', 'React', 'Node.js', 'Express', 'MongoDB'],
+      github: '',
+      demo: '',
+      linkedinPost: '',
+      highlights: ['REST API design', 'Scalable frontend architecture'],
+    },
+    {
+      title: 'Smart Task Scheduler',
+      period: 'Jan 2025',
+      image: '/src/assets/remote/featured-scheduler.svg',
+      description:
+        'An intelligent task management system implementing priority scheduling, dependency resolution and rollback functionality.',
+      tech: ['React', 'Node.js', 'MongoDB'],
+      github: 'https://github.com/simonasingh22/Smart_task_schedular.git',
+      demo: '',
+      linkedinPost: '',
+      highlights: ['Priority scheduling', 'Dependency resolution'],
     },
   ],
   experience: [
@@ -93,7 +100,6 @@ export const profile = {
   certificates: [
     { title: 'Introduction to Front-End Development', issuer: 'Coursera', year: '2025', url: 'https://www.coursera.org/account/accomplishments/verify/XSV3WDZ92S26' },
     { title: 'Communication in the 21st Century Workplace', issuer: 'Coursera', year: '2025', url: 'https://coursera.org/verify/1PHSPJKTJN5T' },
-    { title: 'TATA Crucible Campus Quiz 2025', issuer: 'Unstop', year: '2025', url: 'https://unstop.com/certificate-preview/58aa52c0-7ddc-4c60-84c4-4729d5204f2d' },
     { title: 'Git & GitHub', issuer: 'CipherSchools', year: '2025', url: 'https://drive.google.com/file/d/1LyZd4Dg0xm0LW-1fkEeimz0g4e3f4mtW/view?usp=sharing' },
     { title: 'Technology Job Simulation', issuer: 'Deloitte', year: '2025', url: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_vM6NexrRhe24Wx7Rg_1748623843236_completion_certificate.pdf' },
     { title: 'Social Networks', issuer: 'NPTEL', year: '2025', url: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs65/Course/NPTEL25CS65S54750063804446229.pdf' },

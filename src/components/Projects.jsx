@@ -12,18 +12,14 @@ export function Projects() {
 
   return (
     <section id="projects" className="py-20">
-      <div className="mx-auto w-[min(1100px,calc(100%-24px))]">
+      <div className="container-wide">
         <Motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-20% 0px' }}
         >
-          <h2 className="text-3xl font-semibold text-text">Projects</h2>
-          {/* <p className="mt-2 max-w-2xl text-muted">
-            Hover for lift, click for details. Cards reveal with staggered motion
-            as you scroll.
-          </p> */}
+          <h2 className="section-title">Projects</h2>
         </Motion.div>
 
         <Motion.div
@@ -40,17 +36,13 @@ export function Projects() {
               onClick={() => setOpen(p)}
               className="group text-left"
             >
-              <div className="h-full rounded-3xl border border-border/70 bg-card/20 p-6 shadow-soft backdrop-blur-xl transition-transform duration-300 group-hover:-translate-y-2">
+              <div className="h-full rounded-3xl glass-card p-6 shadow-soft transition-transform duration-300 group-hover:-translate-y-2">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="text-sm text-muted">{p.period}</div>
-                    <div className="mt-1 text-xl font-semibold text-text">
-                      {p.title}
-                    </div>
+                    <div className="mt-1 text-xl font-semibold text-text">{p.title}</div>
                   </div>
-                  <div className="rounded-2xl border border-border/70 bg-bg/25 px-3 py-1 text-xs text-muted">
-                    Click
-                  </div>
+                  <div className="rounded-2xl border border-border/70 bg-bg/25 px-3 py-1 text-xs text-muted">Click</div>
                 </div>
 
                 {p.image ? (
@@ -68,12 +60,7 @@ export function Projects() {
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {p.tech?.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-border/70 bg-bg/20 px-3 py-1 text-xs text-muted"
-                    >
-                      {t}
-                    </span>
+                    <span key={t} className="rounded-full border border-border/70 bg-bg/20 px-3 py-1 text-xs text-muted">{t}</span>
                   ))}
                 </div>
               </div>
@@ -109,27 +96,14 @@ function ProjectModal({ project, onClose }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="text-sm text-muted">{project.period}</div>
-            <div className="mt-1 text-2xl font-semibold text-text">
-              {project.title}
-            </div>
+            <div className="mt-1 text-2xl font-semibold text-text">{project.title}</div>
           </div>
-          <MagneticButton
-            as="button"
-            onClick={onClose}
-            className="rounded-2xl border border-border/70 bg-card/25 px-3 py-2 text-sm text-text hover:bg-card/35"
-          >
-            Close
-          </MagneticButton>
+          <MagneticButton as="button" onClick={onClose} className="rounded-2xl border border-border/70 bg-card/25 px-3 py-2 text-sm text-text hover:bg-card/35">Close</MagneticButton>
         </div>
 
         {project.image ? (
           <div className="mt-5 overflow-hidden rounded-2xl border border-border/60 bg-bg/10">
-            <img
-              src={project.image}
-              alt={`${project.title} preview`}
-              loading="lazy"
-              className="h-56 w-full object-cover"
-            />
+            <img src={project.image} alt={`${project.title} preview`} loading="lazy" className="h-56 w-full object-cover" />
           </div>
         ) : null}
 
@@ -137,57 +111,22 @@ function ProjectModal({ project, onClose }) {
 
         <div className="mt-4 flex flex-wrap gap-2">
           {project.tech?.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-border/70 bg-card/25 px-3 py-1 text-xs text-muted"
-            >
-              {t}
-            </span>
+            <span key={t} className="rounded-full border border-border/70 bg-card/25 px-3 py-1 text-xs text-muted">{t}</span>
           ))}
         </div>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           <div className="rounded-2xl border border-border/70 bg-card/20 p-4">
             <div className="text-sm font-semibold text-text">Highlights</div>
-            <ul className="mt-2 list-disc pl-5 text-sm text-muted">
-              {(project.highlights ?? []).map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
+            <ul className="mt-2 list-disc pl-5 text-sm text-muted">{(project.highlights ?? []).map((h) => (<li key={h}>{h}</li>))}</ul>
           </div>
 
           <div className="rounded-2xl border border-border/70 bg-card/20 p-4">
             <div className="text-sm font-semibold text-text">Links</div>
             <div className="mt-3 flex flex-wrap gap-3">
-              <MagneticButton
-                as="a"
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-border/70 bg-bg/30 px-4 py-2 text-sm font-semibold text-text hover:bg-bg/45"
-              >
-                <FiGithub /> GitHub
-              </MagneticButton>
-              {project.linkedinPost ? (
-                <MagneticButton
-                  as="a"
-                  href={project.linkedinPost}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-border/70 bg-card/25 px-4 py-2 text-sm font-semibold text-text hover:bg-card/35"
-                >
-                  <FaLinkedinIn /> LinkedIn Post
-                </MagneticButton>
-              ) : null}
-              <MagneticButton
-                as="a"
-                href={project.demo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl bg-text px-4 py-2 text-sm font-semibold text-bg hover:opacity-95"
-              >
-                {/* <FiExternalLink /> Live Demo */}
-              </MagneticButton>
+              <MagneticButton as="a" href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-border/70 bg-bg/30 px-4 py-2 text-sm font-semibold text-text hover:bg-bg/45"><FiGithub /> GitHub</MagneticButton>
+              {project.linkedinPost ? (<MagneticButton as="a" href={project.linkedinPost} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-border/70 bg-card/25 px-4 py-2 text-sm font-semibold text-text hover:bg-card/35"><FaLinkedinIn /> LinkedIn Post</MagneticButton>) : null}
+              <MagneticButton as="a" href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-text px-4 py-2 text-sm font-semibold text-bg hover:opacity-95">{/* <FiExternalLink /> Live Demo */}</MagneticButton>
             </div>
           </div>
         </div>
