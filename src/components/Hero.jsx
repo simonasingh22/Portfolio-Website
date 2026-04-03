@@ -13,69 +13,36 @@ export function Hero() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center">
-      <div className="absolute inset-0 -z-10 bg-grid-fade" />
+    <section
+      id="home"
+      className="relative min-h-[82vh] flex items-center justify-center text-center"
+      style={{
+        backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url(${heroImg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      <div className="absolute inset-0 -z-10" />
 
-      <div className="mx-auto w-[min(1100px,calc(100%-48px))] py-12">
-        <Motion.div
-          variants={stagger(0.12, 0.05)}
-          initial="hidden"
-          animate="show"
-          className="grid gap-8 md:grid-cols-12 items-center"
-        >
-          <Motion.div variants={fadeUp} className="md:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-bg/10 px-3 py-1 text-sm text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Available for internships & projects
+      <div className="mx-auto container-wide py-24">
+        <Motion.div variants={stagger(0.12, 0.05)} initial="hidden" animate="show">
+          <Motion.h1 variants={fadeUp} className="serif-title text-6xl md:text-7xl text-text">
+            {profile.name}
+          </Motion.h1>
+
+          <Motion.p variants={fadeUp} className="mt-4 max-w-2xl mx-auto text-xl text-muted">
+            {profile.tagline}
+          </Motion.p>
+
+          <Motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6">
+            <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
+              <img src="/src/assets/remote/remote_img_2.png" alt="thumb-1" className="w-full h-full object-cover" />
             </div>
-
-            <h1 className="display-title text-text">{profile.name}</h1>
-
-            <p className="mt-3 text-lg text-muted max-w-2xl">
-              {profile.role} — IIIrd year Computer Science student
-            </p>
-
-            <p className="mt-6 max-w-2xl text-pretty text-muted">
-              {profile.tagline}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3 items-center">
-              <MagneticButton
-                as="button"
-                onClick={() => scrollTo('projects')}
-                className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-bg shadow-soft"
-              >
-                View Projects
-              </MagneticButton>
-
-              <MagneticButton
-                as="button"
-                onClick={() => scrollTo('contact')}
-                className="rounded-full border border-border/60 bg-bg/10 px-4 py-2 text-sm font-semibold text-text"
-              >
-                Contact Me
-              </MagneticButton>
-
-              <MagneticButton
-                as="a"
-                href={profile.contact.resumeUrl}
-                className="rounded-full border border-border/60 px-4 py-2 text-sm font-semibold text-text"
-              >
-                Download Resume
-              </MagneticButton>
+            <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
+              <img src="/src/assets/remote/remote_img_3.png" alt="thumb-2" className="w-full h-full object-cover" />
             </div>
-          </Motion.div>
-
-          <Motion.div variants={fadeUp} className="md:col-span-5">
-            <div className="relative mx-auto w-[min(420px,100%)]">
-              <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/25 p-4 glass-card">
-                <img
-                  src={heroImg}
-                  alt="Portrait"
-                  className="h-full w-full rounded-2xl object-cover"
-                  loading="eager"
-                />
-              </div>
+            <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
+              <img src="/src/assets/remote/remote_img_4.png" alt="thumb-3" className="w-full h-full object-cover" />
             </div>
           </Motion.div>
         </Motion.div>
