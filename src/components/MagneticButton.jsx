@@ -36,7 +36,7 @@ export function MagneticButton({
     <CompTag
       ref={ref}
       className={[
-        'transition-transform duration-200 will-change-transform inline-flex items-center justify-center gap-2 select-none',
+        'btn-pill transition-transform duration-200 will-change-transform inline-flex items-center justify-center gap-2 select-none',
         className,
       ].join(' ')}
       {...props}
