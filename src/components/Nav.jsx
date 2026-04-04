@@ -1,26 +1,17 @@
 import { motion as Motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { MagneticButton } from './MagneticButton'
-import {
-  FiHome,
-  FiUser,
-  FiClock,
-  FiGrid,
-  FiAward,
-  FiTool,
-  FiMail,
-} from 'react-icons/fi'
 
 export function Nav() {
   const items = useMemo(
     () => [
-      { id: 'home', label: 'Home', Icon: FiHome },
-      { id: 'about', label: 'About', Icon: FiUser },
-      { id: 'timeline', label: 'Timeline', Icon: FiClock },
-      { id: 'skills', label: 'Skills', Icon: FiTool },
-      { id: 'projects', label: 'Projects', Icon: FiGrid },
-      { id: 'certifications', label: 'Certifications', Icon: FiAward },
-      { id: 'contact', label: 'Contact', Icon: FiMail },
+      { id: 'home', label: 'Home' },
+      { id: 'about', label: 'About' },
+      { id: 'timeline', label: 'Timeline' },
+      { id: 'skills', label: 'Skills' },
+      { id: 'projects', label: 'Projects' },
+      { id: 'certifications', label: 'Certifications' },
+      { id: 'contact', label: 'Contact' },
     ],
     [],
   )
@@ -51,7 +42,6 @@ export function Nav() {
 
   return (
     <>
-      {/* Mobile top bar (kept minimal) */}
       <Motion.nav
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -80,36 +70,39 @@ export function Nav() {
         </div>
       </Motion.nav>
 
-      {/* Right-side icon nav for desktop/tablet */}
-      <aside className="fixed right-6 top-1/4 z-50 hidden flex-col gap-3 md:flex items-center">
-        <nav className="rounded-2xl glass-card p-2 flex flex-col items-center gap-2">
-          {items.map((it) => (
-            <MagneticButton
-              key={it.id}
-              as="button"
-              onClick={() => jump(it.id)}
-              title={it.label}
-              aria-label={it.label}
-              className={[
-                'w-12 h-12 grid place-items-center rounded-full text-lg transition-all',
-                active === it.id
-                  ? 'bg-accent/14 text-text scale-105 shadow-soft'
-                  : 'text-muted hover:bg-bg/10 hover:text-text',
-              ].join(' ')}
-            >
-              <it.Icon />
-            </MagneticButton>
-          ))}
+      <aside className="fixed left-6 top-1/4 z-50 hidden flex-col gap-4 md:flex">
+        <div className="rounded-xl px-3 py-2 text-sm font-semibold tracking-wide text-text">
+          <button onClick={() => jump('home')} className="text-lg font-bold">Simona</button>
+        </div>
+
+        <nav className="rounded-2xl glass-card p-2">
+          <ul className="flex flex-col items-start gap-2">
+            {items.map((it) => (
+              <li key={it.id} className="w-full">
+                <MagneticButton
+                  as="button"
+                  onClick={() => jump(it.id)}
+                  className={[
+                    'w-full text-left rounded-full px-3 py-2 text-sm transition-colors',
+                    active === it.id
+                      ? 'bg-accent/12 text-text font-semibold'
+                      : 'text-muted hover:bg-bg/10 hover:text-text',
+                  ].join(' ')}
+                >
+                  {it.label}
+                </MagneticButton>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="mt-3">
+        <div className="mt-4 rounded-2xl glass-card p-2">
           <MagneticButton
-            as="a"
-            href={`#contact`}
-            title="Contact"
-            className="w-12 h-12 grid place-items-center rounded-full bg-accent text-bg shadow-soft"
+            as="button"
+            onClick={() => jump('contact')}
+            className="rounded-lg bg-accent/10 px-3 py-1 text-sm font-semibold text-text"
           >
-            <FiMail />
+            Contact
           </MagneticButton>
         </div>
       </aside>
