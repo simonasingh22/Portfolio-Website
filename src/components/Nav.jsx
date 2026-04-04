@@ -10,6 +10,8 @@ export function Nav() {
       { id: 'timeline', label: 'Timeline' },
       { id: 'skills', label: 'Skills' },
       { id: 'projects', label: 'Projects' },
+      // { id: 'github', label: 'GitHub' },
+      // { id: 'leetcode', label: 'LeetCode' },
       { id: 'certifications', label: 'Certifications' },
       { id: 'contact', label: 'Contact' },
     ],
@@ -38,75 +40,58 @@ export function Nav() {
     return () => io.disconnect()
   }, [items])
 
-  const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  const jump = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
-    <>
+    <div className="fixed left-0 right-0 top-4 z-50 mx-auto w-[min(1100px,calc(100%-24px))]">
       <Motion.nav
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="md:hidden fixed left-4 right-4 top-4 z-50 mx-auto rounded-2xl glass-card px-3 py-2 shadow-glow backdrop-blur-xl"
+        className="rounded-2xl border border-border/70 bg-card/35 px-3 py-2 shadow-glow backdrop-blur-xl"
       >
-        <div className="flex items-center justify-between">
-          <button onClick={() => jump('home')} className="text-sm font-semibold text-text">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            onClick={() => jump('home')}
+            className="rounded-xl px-3 py-2 text-sm font-semibold tracking-wide text-text"
+          >
             Simona
           </button>
-          <div className="flex items-center gap-2">
-            <MagneticButton
-              as="button"
-              onClick={() => jump('projects')}
-              className="rounded-lg px-3 py-1 text-sm text-muted"
-            >
-              Projects
-            </MagneticButton>
-            <MagneticButton
-              as="button"
-              onClick={() => jump('contact')}
-              className="rounded-lg bg-accent/10 px-3 py-1 text-sm font-semibold text-text"
-            >
-              Contact
-            </MagneticButton>
-          </div>
-        </div>
-      </Motion.nav>
 
-      <aside className="fixed left-6 top-1/4 z-50 hidden flex-col gap-4 md:flex">
-        <div className="rounded-xl px-3 py-2 text-sm font-semibold tracking-wide text-text">
-          <button onClick={() => jump('home')} className="text-lg font-bold">Simona</button>
-        </div>
-
-        <nav className="rounded-2xl glass-card p-2">
-          <ul className="flex flex-col items-start gap-2">
+          <div className="hidden items-center gap-1 md:flex">
             {items.map((it) => (
-              <li key={it.id} className="w-full">
-                <MagneticButton
-                  as="button"
-                  onClick={() => jump(it.id)}
-                  className={[
-                    'w-full text-left rounded-full px-3 py-2 text-sm transition-colors',
-                    active === it.id
-                      ? 'bg-accent/12 text-text font-semibold'
-                      : 'text-muted hover:bg-bg/10 hover:text-text',
-                  ].join(' ')}
-                >
-                  {it.label}
-                </MagneticButton>
-              </li>
+              <MagneticButton
+                key={it.id}
+                as="button"
+                onClick={() => jump(it.id)}
+                className={[
+                  'relative rounded-xl px-3 py-2 text-sm text-muted hover:text-text',
+                  active === it.id ? 'text-text' : '',
+                ].join(' ')}
+              >
+                {active === it.id ? (
+                  <Motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 -z-10 rounded-xl border border-border/70 bg-bg/30"
+                    transition={{ type: 'spring', stiffness: 600, damping: 40 }}
+                  />
+                ) : null}
+                {it.label}
+              </MagneticButton>
             ))}
-          </ul>
-        </nav>
+          </div>
 
-        <div className="mt-4 rounded-2xl glass-card p-2">
           <MagneticButton
             as="button"
             onClick={() => jump('contact')}
-            className="rounded-lg bg-accent/10 px-3 py-1 text-sm font-semibold text-text"
+            className="rounded-xl border border-border/70 bg-bg/30 px-3 py-2 text-sm font-semibold text-text hover:bg-bg/45"
           >
-            Contact
+            Get in touch
           </MagneticButton>
         </div>
-      </aside>
-    </>
+      </Motion.nav>
+    </div>
   )
 }
 

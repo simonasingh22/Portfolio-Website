@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
-  <rect width="100%" height="100%" fill="#07120f"/>
-  <g fill="#e9e1cc" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto" font-weight="700">
-    <text x="120" y="220" font-size="64">MarketMinds</text>
-    <text x="120" y="300" font-size="20" fill="#bfb198">Digital marketing intelligence platform</text>
-  </g>
-</svg>
