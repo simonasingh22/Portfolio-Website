@@ -66,28 +66,6 @@ html {
   text-align: center;
 }
 
-/* Hero specific tuning to match reference spacing & sizes */
-.hero-section {
-  background-repeat: no-repeat;
-}
-
-.hero-section .serif-title {
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  line-height: 1.02;
-  text-shadow: 0 6px 22px rgba(0,0,0,0.55);
-}
-
-.hero-section p {
-  font-size: 1.125rem;
-  max-width: 56ch;
-  margin-inline: auto;
-}
-
-@media (max-width: 768px) {
-  .hero-section .serif-title { font-size: clamp(2rem, 9.5vw, 3.2rem); }
-  .hero-section p { font-size: 1rem; }
-}
-
 .glass-card {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
   border: 1px solid rgba(var(--border),0.18);
