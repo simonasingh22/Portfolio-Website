@@ -46,21 +46,6 @@ export function Hero() {
               <img src="/src/assets/remote/remote_img_7.png" alt="thumb-3" className="w-full h-full object-cover" />
             </div>
           </Motion.div>
-
-          <Motion.div variants={fadeUp} className="mt-6 flex items-center justify-center gap-4">
-            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
-              <SiReact />
-            </div>
-            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
-              <SiNodedotjs />
-            </div>
-            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
-              <SiMongodb />
-            </div>
-            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
-              <SiExpress />
-            </div>
-          </Motion.div>
         </Motion.div>
       </div>
     </section>
