@@ -36,22 +36,30 @@ export function Hero() {
           </Motion.p>
 
           <Motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6">
-            <div className="hero-thumb">
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
               <img src="/src/assets/remote/remote_img_5.png" alt="thumb-1" className="w-full h-full object-cover" />
             </div>
-            <div className="hero-thumb">
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
               <img src="/src/assets/remote/remote_img_6.png" alt="thumb-2" className="w-full h-full object-cover" />
             </div>
-            <div className="hero-thumb">
+            <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-white/30 shadow-soft">
               <img src="/src/assets/remote/remote_img_7.png" alt="thumb-3" className="w-full h-full object-cover" />
             </div>
           </Motion.div>
 
           <Motion.div variants={fadeUp} className="mt-6 flex items-center justify-center gap-4">
-            <div className="tech-icon"><SiReact /></div>
-            <div className="tech-icon"><SiNodedotjs /></div>
-            <div className="tech-icon"><SiMongodb /></div>
-            <div className="tech-icon"><SiExpress /></div>
+            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
+              <SiReact />
+            </div>
+            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
+              <SiNodedotjs />
+            </div>
+            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
+              <SiMongodb />
+            </div>
+            <div className="grid place-items-center w-12 h-12 rounded-full bg-white/6 border border-white/20 text-white text-xl shadow-soft">
+              <SiExpress />
+            </div>
           </Motion.div>
         </Motion.div>
       </div>
