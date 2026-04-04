@@ -89,39 +89,4 @@ html {
 .shadow-soft { box-shadow: 0 8px 30px rgba(0,0,0,0.35); }
 .shadow-glow { box-shadow: 0 6px 24px rgba(16,150,110,0.08); }
 
-/* Design tokens for micro-interactions and spacing */
-:root {
-  --radius-pill: 999px;
-  --btn-padding-vertical: 0.5rem;
-  --btn-padding-horizontal: 1rem;
-  --btn-shadow: 0 10px 30px rgba(2,6,23,0.28);
-  --btn-shadow-hover: 0 18px 50px rgba(2,6,23,0.34);
-  --btn-hover-scale: 1.036;
-  --glass-card-shadow: 0 12px 40px rgba(2,6,23,0.32);
-}
-
-/* Pill-style button used across the UI */
-.btn-pill {
-  padding: var(--btn-padding-vertical) var(--btn-padding-horizontal);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--btn-shadow);
-  transition: transform 180ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease, opacity 140ms ease;
-  will-change: transform, box-shadow;
-}
-.btn-pill:hover {
-  transform: translateY(-3px) scale(var(--btn-hover-scale));
-  box-shadow: var(--btn-shadow-hover);
-}
-.btn-pill:active {
-  transform: translateY(0) scale(0.985);
-}
-
-/* Slightly stronger glass shadow for elevated cards */
-.glass-card { box-shadow: var(--glass-card-shadow); }
-
-/* Fine-grain spacing helpers for consistent gaps */
-.gap-sm { gap: 0.5rem !important; }
-.gap-md { gap: 0.85rem !important; }
-.gap-lg { gap: 1.2rem !important; }
-
 
