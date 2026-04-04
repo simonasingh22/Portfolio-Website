@@ -5,42 +5,34 @@ import { profile } from '../data/profile'
 import { fadeUp, stagger } from '../lib/motion'
 import { useTypewriter } from '../lib/useTypewriter'
 import { MagneticButton } from './MagneticButton'
-
 export function Hero() {
   const typed = useTypewriter(profile.hero.typing, { typeMs: 55, pauseMs: 900 })
 
   const scrollTo = (id) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-
+    document.getElementById(id)?.scrollIntoView({behavior: 'smooth'})
   return (
     <section id="home" className="relative pt-28">
       <div className="absolute inset-0 -z-10 bg-grid-fade" />
-
       <div className="mx-auto w-[min(1100px,calc(100%-24px))]">
         <Motion.div
           variants={stagger(0.12, 0.05)}
           initial="hidden"
           animate="show"
-          className="grid items-center gap-10 md:grid-cols-2"
-        >
+          className="grid items-center gap-10 md:grid-cols-2">
           <Motion.div variants={fadeUp} className="relative">
             <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/30 p-6 shadow-soft backdrop-blur-xl">
               <div className="absolute -left-12 -top-12 h-56 w-56 rounded-full bg-accent/10 blur-2xl" />
               <div className="absolute -bottom-12 -right-12 h-56 w-56 rounded-full bg-accent2/10 blur-2xl" />
-
               <div className="relative mx-auto aspect-square w-[min(340px,100%)]">
                 <img
                   src={heroImg}
                   alt="Portrait"
                   className="h-full w-full rounded-2xl object-cover"
-                  loading="eager"
-                />
-
+                  loading="eager"/>
                 <FloatingIcon
                   Icon={SiReact}
                   className="left-2 top-6 text-[#61dafb]"
-                  delay={0}
-                />
+                  delay={0}/>
                 <FloatingIcon
                   Icon={SiNodedotjs}
                   className="right-3 top-10 text-[#8cc84b]"
@@ -59,21 +51,17 @@ export function Hero() {
               </div>
             </div>
           </Motion.div>
-
           <Motion.div variants={fadeUp} className="text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-bg/20 px-3 py-1 text-sm text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               Available for internships & projects
             </div>
-
             <h1 className="mt-4 text-balance text-4xl font-semibold leading-tight text-text md:text-5xl">
               {profile.name}
             </h1>
-
             <p className="mt-2 text-lg text-muted">
               {profile.role} — IIIrd year Computer Science student
             </p>
-
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {/* <span className="text-sm text-muted">I build:</span> */}
               <span className="rounded-full border border-border/70 bg-card/30 px-3 py-1 text-sm text-text">
