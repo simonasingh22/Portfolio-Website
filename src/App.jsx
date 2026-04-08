@@ -19,9 +19,9 @@ export default function App() {
       <main className="pb-16">
         <Hero />
         <About />
-        <Timeline />
         <Skills />
         <Projects />
+        <Timeline />
         <GitHubSection />
         <LeetCodeSection />
         <Certifications />
